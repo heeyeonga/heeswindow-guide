@@ -168,7 +168,7 @@ h2{font-size:23px;font-weight:680;letter-spacing:-.02em;margin-top:6px;line-heig
 .park-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .park-imgs button,.thumb{border:0;padding:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;
   display:block;width:100%;font-family:inherit}
-.park-imgs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--warn-line)}
+.park-imgs img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--warn-line)}
 .park-imgs .cap{font-size:11.5px;color:#7d4137;margin-top:6px;line-height:1.4;text-align:left}
 .hint{font-size:12px;color:#9a6a5f;margin-top:8px}
 
@@ -176,7 +176,7 @@ h2{font-size:23px;font-weight:680;letter-spacing:-.02em;margin-top:6px;line-heig
 .vis .card h4,.vis .card p{padding:0 16px}
 .vis .card h4{padding-top:15px}
 .vis .card p{padding-bottom:15px}
-.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line-soft)}
+.thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line-soft)}
 
 .maplink{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:9px 15px;border-radius:999px;
   background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 6px 16px rgba(180,101,58,.22)}
