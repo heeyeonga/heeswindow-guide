@@ -489,7 +489,7 @@ def render(lang, all_langs):
 
     foot = L["footer"]
     out.append(f"""<footer><div class="c">{e(foot['copy'])}</div><div class="t">{e(foot['tag'])}</div></footer>""")
-    body = "\n".join(out)
+    body = '<div class="wrap">' + "\n".join(out) + "</div>"
 
     canonical = BASE_URL + ("" if L["dir_out"] == "." else L["dir_out"] + "/")
     page = f"""<!doctype html>
