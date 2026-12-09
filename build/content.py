@@ -21,12 +21,14 @@ LANGS = [
         "labels": "한국어",
         "html_lang": "ko",
         "guide_img_lang": "en",
+        "parking_standalone": True,
         "title": "Hee's window · 수원역 게스트 가이드북",
         "description": "수원역 도보 5분, 통창 시티뷰의 아늑한 원룸형 숙소 Hee's window. 체크인부터 시설 사용법, 주변 정보까지 한눈에.",
         "brand_sub": "수원 스테이",
         "lang_label": "언어",
         "nav": [
             ("intro", "소개", "home"),
+            ("parking", "주차", "car"),
             ("trash", "분리수거", "trash"),
             ("guide", "하우스 가이드", "book"),
             ("directions", "오시는 길", "pin"),
@@ -52,7 +54,7 @@ LANGS = [
         "trash": {
             "eyebrow": "가장 중요해요",
             "title": "쓰레기 분리수거 안내",
-            "desc": "수원시는 분리수거 규정이 엄격합니다. 아래 네 가지를 꼭 확인해 주세요. 지켜 주시면 다음 게스트와 이웃에게 큰 도움이 됩니다.",
+            "desc": "수원시는 분리수거 규정이 엄격합니다. 기본 이용 시에는 1·2번처럼 객실 안 분리수거함과 냉동고(음식물)에 모아 두시면 되고, 퇴실 후 호스트와 청소팀이 정리합니다. 3·4번 1층 배출은 꼭 하셔야 하는 일이 아니며, 장기 숙박 등 머무시는 동안 직접 비우고 싶으실 때만 이용해 주세요.",
             "items": [
                 {
                     "n": "1",
@@ -68,17 +70,19 @@ LANGS = [
                 {
                     "n": "3",
                     "title": "음식물 쓰레기 배출 (1층)",
-                    "desc": "주방 벽에 걸린 음식물 카드키를 가지고 1층 주차장 입구 옆 기계로 배출해 주세요.",
+                    "tag": "선택 사항 · 장기 숙박 등 직접 비우고 싶을 때",
+                    "desc": "기본 이용 시에는 2번처럼 냉동고에 모아 두시면 되고, 퇴실 후 호스트가 정리합니다. 장기 숙박이시거나 머무시는 동안 직접 비우고 싶으실 때만, 주방 벽에 걸린 음식물 카드키를 가지고 1층 주차장 입구 옆 기계로 배출해 주세요.",
                     "img": "foodwaste",
                 },
                 {
                     "n": "4",
                     "title": "1층 배출장",
-                    "desc": "일반 쓰레기 봉투와 재활용(비닐·플라스틱·캔·유리·스티로폼·PET·종이)은 1층 지정 장소에 배출해 주세요.",
+                    "tag": "선택 사항 · 장기 숙박 등 직접 비우고 싶을 때",
+                    "desc": "기본 이용 시에는 객실 안 분리수거함에 모아 두시면 됩니다. 오래 머무시면서 직접 버리고 싶으실 때만, 일반 쓰레기 봉투와 재활용(비닐·플라스틱·캔·유리·스티로폼·PET·종이)을 1층 지정 장소에 배출해 주세요.",
                     "img": "garbage_1f",
                 },
             ],
-            "note": "🔑 음식물 카드키는 주방 벽에 걸려 있습니다. 사용 후 꼭 제자리에 걸어 주세요.",
+            "note": "🔑 음식물 카드키는 주방 벽에 걸려 있습니다. 3번을 이용하실 때만 필요하며, 사용 후 꼭 제자리에 걸어 주세요.",
         },
         "guide": {
             "eyebrow": "하우스 매뉴얼",
@@ -172,7 +176,9 @@ LANGS = [
                 "로데오거리 방향으로 약 5분 걸어오시면 'S.STAY HOTEL' 간판이 보이는 건물이 나옵니다. 숙소는 그 건물 13층에 있지만 호텔과는 별도로 운영되는 숙소입니다.",
                 "예약 메시지로 안내드린 호실로 오셔서 무인 체크인하시면 됩니다.",
             ],
+            "parking_eyebrow": "주차",
             "parking_title": "주차 안내",
+            "parking_lead": "차량으로 오시는 경우 아래 안내를 꼭 확인해 주세요. 1층 주차는 불가하고, 지하 주차는 카리프트를 이용합니다.",
             "parking": [
                 {"alert": True, "text": "🚨 1층(지상) 주차는 절대 불가합니다. 무단주차 시 밤낮 관계없이 건물 관리인이 차량 이동을 요청할 수 있으며, 연락이 되지 않으면 견인 요청이 이루어질 수 있습니다."},
                 {"text": "건물 주차는 카리프트를 이용한 지하주차 / 1일 30,000원입니다. 일부 SUV·대형차는 이용이 불가하니 아래 주차 불가 차종을 꼭 확인해 주세요."},
@@ -284,14 +290,14 @@ LANGS = [
         "trash": {
             "eyebrow": "Most important",
             "title": "Trash & Recycling Guide",
-            "desc": "Suwon has strict trash separation rules. Please read all four guides below. Following them is a huge help for the next guest and our neighbors.",
+            "desc": "Suwon has strict trash separation rules. For everyday use, simply keep general waste and recyclables in the in-room bin and food waste in the freezer (steps 1–2) — the host and cleaning team take care of them after check-out. Disposal on the 1st floor (steps 3–4) is optional: use it only for long stays, or if you would like to empty things yourself while you are here.",
             "items": [
                 {"n": "1", "title": "In-room trash & recycling", "desc": "General waste in the bin, recyclables sorted per the stickers.", "img": "trash_inroom"},
                 {"n": "2", "title": "Food waste storage", "desc": "Place food waste in the dedicated bag on the rack and keep it in a corner of the freezer. (No room-temperature storage in summer.)"},
-                {"n": "3", "title": "Food waste disposal (1F)", "desc": "Take the food-waste card key from the kitchen wall and use the machine next to the 1F parking entrance.", "img": "foodwaste"},
-                {"n": "4", "title": "1F disposal area", "desc": "General trash bags and recyclables (plastic bags, plastic, cans, glass, styrofoam, PET, paper) go in the designated 1F area.", "img": "garbage_1f"},
+                {"n": "3", "title": "Food waste disposal (1F)", "tag": "Optional · long stays / if you'd like to empty it yourself", "desc": "For everyday use, just keep food waste in the freezer as in step 2 — the host takes care of it after check-out. Only on a long stay, or if you would like to empty it yourself, take the food-waste card key from the kitchen wall and use the machine next to the 1F parking entrance.", "img": "foodwaste"},
+                {"n": "4", "title": "1F disposal area", "tag": "Optional · long stays / if you'd like to empty it yourself", "desc": "For everyday use, just keep general waste and recyclables in the in-room bin. If you are staying long and would like to take them out yourself, general trash bags and recyclables (plastic bags, plastic, cans, glass, styrofoam, PET, paper) go in the designated 1F area.", "img": "garbage_1f"},
             ],
-            "note": "🔑 Food-waste card key: hanging on the kitchen wall — please return it after use.",
+            "note": "🔑 Food-waste card key: hanging on the kitchen wall — needed only for step 3, so please return it after use.",
         },
         "guide": {
             "eyebrow": "House manual",
@@ -467,14 +473,14 @@ LANGS = [
         "trash": {
             "eyebrow": "最重要",
             "title": "垃圾分类指南",
-            "desc": "水原市对垃圾分类有严格规定。请务必阅读以下说明。遵守分类将极大地帮助下一位客人和邻居。",
+            "desc": "水原市对垃圾分类有严格规定。日常入住时，只需按第1·2项将一般垃圾、可回收物放入房内垃圾桶，厨余垃圾放入冷冻室，退房后由房东和清洁团队处理。1楼投放（第3·4项）并非必须，仅在长期入住或您想自行清理时使用。",
             "items": [
                 {"n": "1", "title": "室内垃圾与可回收物", "desc": "普通垃圾请投入室内垃圾桶，可回收物按标签分类。", "img": "trash_inroom"},
                 {"n": "2", "title": "厨余垃圾保存", "desc": "厨余垃圾装入沥水架上的专用袋中，放入冰箱冷冻室一角。（夏季请勿常温存放。）"},
-                {"n": "3", "title": "厨余垃圾投放（1楼）", "desc": "取厨房墙上的厨余卡片钥匙，前往1楼停车场入口旁的机器投放。", "img": "foodwaste"},
-                {"n": "4", "title": "1楼垃圾投放区", "desc": "普通垃圾袋及可回收物（塑料袋、塑料、罐、玻璃瓶、泡沫、PET、纸类）请投放至1楼指定区域。", "img": "garbage_1f"},
+                {"n": "3", "title": "厨余垃圾投放（1楼）", "tag": "可选 · 长期入住或想自行清理时", "desc": "日常入住时，按第2项将厨余垃圾保存在冷冻室即可，退房后由房东处理。仅在长期入住或想自行清理时，请取厨房墙上的厨余卡片钥匙，到1楼停车场入口旁的机器投放。", "img": "foodwaste"},
+                {"n": "4", "title": "1楼垃圾投放区", "tag": "可选 · 长期入住或想自行清理时", "desc": "日常入住时，将一般垃圾和可回收物放在房内分类垃圾桶即可。仅当您长住并想自行投放时，请将一般垃圾袋及可回收物（塑料袋、塑料、罐、玻璃瓶、泡沫、PET、纸类）投放至1楼指定区域。", "img": "garbage_1f"},
             ],
-            "note": "🔑 厨余卡片钥匙位于厨房墙上 · 使用后请务必放回原位。",
+            "note": "🔑 厨余卡片钥匙位于厨房墙上，仅在3项时需要使用 · 使用后请务必放回原位。",
         },
         "guide": {
             "eyebrow": "房屋手册",
@@ -650,14 +656,14 @@ LANGS = [
         "trash": {
             "eyebrow": "最重要",
             "title": "ゴミ分別のご案内",
-            "desc": "水原市のゴミ分別ルールは厳格です。以下の案内を必ずご確認ください。分別を守っていただくと、次のゲストと近隣にとって大きな助けになります。",
+            "desc": "水原市のゴミ分別ルールは厳格です。通常のご滞在では、1・2番のとおり一般ゴミ・リサイクルは室内のゴミ箱、生ゴミは冷凍庫に保管していただければ、チェックアウト後にホストと清掃チームが処理します。1階での排出（3・4番）は必須ではなく、長期滞在などご自身で捨てたい場合のみご利用ください。",
             "items": [
                 {"n": "1", "title": "室内ゴミ・リサイクル", "desc": "一般ゴミは室内のゴミ箱へ、リサイクルはステッカーに従って分別してください。", "img": "trash_inroom"},
                 {"n": "2", "title": "生ゴミの保管", "desc": "生ゴミは水切りラック上の専用袋に入れ、冷凍庫の隅に保管してください。（夏季の常温保管は不可）"},
-                {"n": "3", "title": "生ゴミの排出（1階）", "desc": "キッチンの壁にある生ゴミカードキーを持ち、1階駐車場入口横の機械で排出してください。", "img": "foodwaste"},
-                {"n": "4", "title": "1階のゴミ排出場所", "desc": "一般ゴミ袋とリサイクル（ビニール・プラスチック・缶・瓶・発泡スチロール・PET・紙）は1階の指定場所へ排出してください。", "img": "garbage_1f"},
+                {"n": "3", "title": "生ゴミの排出（1階）", "tag": "任意 · 長期滞在などご自身で捨てたい場合", "desc": "通常は2番のとおり冷凍庫に保管していただければ、チェックアウト後にホストが処理します。長期滞在など、ご自身で捨てたい場合のみ、キッチンの壁にある生ゴミカードキーを持ち、1階駐車場入口横の機械で排出してください。", "img": "foodwaste"},
+                {"n": "4", "title": "1階のゴミ排出場所", "tag": "任意 · 長期滞在などご自身で捨てたい場合", "desc": "通常は室内の分別ゴミ箱にまとめておいてください。長くご滞在でご自身で捨てたい場合のみ、一般ゴミ袋とリサイクル（ビニール・プラスチック・缶・瓶・発泡スチロール・PET・紙）を1階の指定場所へお出しください。", "img": "garbage_1f"},
             ],
-            "note": "🔑 生ゴミカードキーはキッチンの壁にあります。使用後は必ず元に戻してください。",
+            "note": "🔑 生ゴミカードキーはキッチンの壁にあります。3番をご利用のときのみ必要です。使用後は必ず元に戻してください。",
         },
         "guide": {
             "eyebrow": "ハウスマニュアル",

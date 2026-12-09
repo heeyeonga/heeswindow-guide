@@ -20,6 +20,7 @@ ICONS = {
     "trash": '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 10v7"/><path d="M14 10v7"/>',
     "book": '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
     "pin": '<path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
+    "car": '<path d="M3 16v-3.2l1.9-4.6A2 2 0 0 1 6.8 7h10.4a2 2 0 0 1 1.9 1.2L21 12.8V16"/><path d="M3 16h18"/><path d="M6 16v2"/><path d="M18 16v2"/><circle cx="7.6" cy="13.2" r="1"/><circle cx="16.4" cy="13.2" r="1"/>',
     "food": '<path d="M6 3v7a2 2 0 0 0 4 0V3"/><path d="M8 10v11"/><path d="M16 3c-1.6 1.6-2 3.2-2 6.5 0 1.4.6 2.5 2 2.5v9"/>',
     "camera": '<path d="M3 8.5A2 2 0 0 1 5 6.5h2l1.4-2h7.2L17 6.5h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.4"/>',
     "image": '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-6 6-3-3-4 4"/>',
@@ -125,6 +126,9 @@ h2{font-size:23px;font-weight:680;letter-spacing:-.02em;margin-top:6px;line-heig
 
 .note{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;
   background:var(--accent-soft);color:var(--accent-deep);font-size:13.5px;line-height:1.65}
+.opt{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);
+  color:var(--accent-deep);font-size:11.5px;font-weight:650;letter-spacing:-.005em;line-height:1.5}
+.card.optional{border-color:#f0dcc9;background:linear-gradient(180deg,#fff,#fdfaf5)}
 
 /* ---------- guide ---------- */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -252,6 +256,27 @@ def guide_img(base, img_lang, key):
     return f"{base}assets/guide/{img_lang}/{GUIDE_IMG_FILES[key]}"
 
 
+def park_inner(base, d):
+    """주차 안내 본문(경고문 + 사진 3장). 언어별로 같은 구조를 쓴다."""
+    park = "".join(
+        f'<p{" class=\"strong\"" if p.get("alert") else ""}>{e(p["text"])}</p>' for p in d["parking"]
+    )
+    park_imgs = ""
+    if d.get("parking_images"):
+        cells = []
+        for pi in d["parking_images"]:
+            src = f'{base}assets/parking/{pi["img"]}.webp'
+            cells.append(
+                f'<figure><button data-img="{src}" data-cap="{e(pi["title"])}">'
+                f'<img src="{src}" alt="{e(pi["title"])}" loading="lazy" width="1200" height="1600"></button>'
+                f'<figcaption class="cap">{e(pi["title"])}</figcaption></figure>'
+            )
+        hint = d.get("parking_img_hint") or ""
+        park_imgs = (f'<div class="park-imgs">{"".join(cells)}</div>'
+                     + (f'<p class="hint">{e(hint)}</p>' if hint else ""))
+    return park + park_imgs
+
+
 def render(lang, all_langs):
     base = "" if lang["dir_out"] == "." else "../"
     L = lang
@@ -302,6 +327,19 @@ def render(lang, all_langs):
   <div class="gal">{gal}</div>
 </section>""")
 
+    # ---- parking (한국어: 소개 바로 다음 독립 섹션)
+    if L.get("parking_standalone") and L["directions"].get("parking"):
+        d0 = L["directions"]
+        p_lead = d0.get("parking_lead") or ""
+        p_lead_html = f'<p class="lead">{e(p_lead)}</p>' if p_lead else ""
+        p_eyebrow = d0.get("parking_eyebrow") or d0.get("parking_title", "")
+        out.append(f"""<section id="parking" class="sec">
+  <div class="eyebrow">{e(p_eyebrow)}</div>
+  <h2>{e(d0['parking_title'])}</h2>
+  {p_lead_html}
+  <div class="park">{park_inner(base, d0)}</div>
+</section>""")
+
     # ---- trash
     t = L["trash"]
     items = []
@@ -311,8 +349,10 @@ def render(lang, all_langs):
             src = guide_img(base, gil, it["img"])
             btn = (f'<button class="imgbtn" data-img="{src}" data-cap="{e(it["title"])}">'
                    f'{icon("image")}<span>{e(L["guide"]["appliances"]["view"])}</span></button>')
-        items.append(f'<div class="card"><div class="num">{e(it["n"])}</div>'
-                     f'<h4>{e(it["title"])}</h4><p>{e(it["desc"])}</p>{btn}</div>')
+        items.append(f'<div class="card{" optional" if it.get("tag") else ""}"><div class="num">{e(it["n"])}</div>'
+                     f'<h4>{e(it["title"])}</h4>'
+                     + (f'<div><span class="opt">{e(it["tag"])}</span></div>' if it.get("tag") else "")
+                     + f'<p>{e(it["desc"])}</p>{btn}</div>')
     out.append(f"""<section id="trash" class="sec">
   <div class="eyebrow">{e(t['eyebrow'])}</div>
   <h2>{e(t['title'])}</h2>
@@ -405,22 +445,12 @@ def render(lang, all_langs):
     # ---- directions
     d = L["directions"]
     steps = "".join(f"<li>{e(s)}</li>" for s in d["steps"])
-    park = "".join(
-        f'<p{" class=\"strong\"" if p.get("alert") else ""}>{e(p["text"])}</p>' for p in d["parking"]
-    )
-    park_imgs = ""
-    if d["parking_images"]:
-        cells = []
-        for pi in d["parking_images"]:
-            src = f'{base}assets/parking/{pi["img"]}.webp'
-            cells.append(
-                f'<figure><button data-img="{src}" data-cap="{e(pi["title"])}">'
-                f'<img src="{src}" alt="{e(pi["title"])}" loading="lazy" width="1200" height="1600"></button>'
-                f'<figcaption class="cap">{e(pi["title"])}</figcaption></figure>'
-            )
-        hint = d.get("parking_img_hint") or ""
-        park_imgs = (f'<div class="park-imgs">{"".join(cells)}</div>'
-                     + (f'<p class="hint">{e(hint)}</p>' if hint else ""))
+    if L.get("parking_standalone"):
+        # 주차는 독립 섹션으로 뺚으므로 오시는 길에서는 생략
+        park_block = ""
+    else:
+        park_block = (f'<div class="subhead">{e(d["parking_title"])}</div>\n'
+                      f'  <div class="park">{park_inner(base, d)}</div>')
 
     def vis_card(v):
         src = guide_img(base, gil, v["img"])
@@ -441,8 +471,7 @@ def render(lang, all_langs):
   <div class="subhead">{e(d['from_station'])} <span class="badge" style="margin:0">{e(d['badge'])}</span></div>
   <ol class="steps">{steps}</ol>
 
-  <div class="subhead">{e(d['parking_title'])}</div>
-  <div class="park">{park}{park_imgs}</div>
+  {park_block}
 
   <div class="subhead">{e(d['visual_title'])}</div>
   <div class="vis" style="margin-top:12px">{vis_card(d['airport'])}{vis_card(d['walking'])}{vis_card(d['map'])}</div>
