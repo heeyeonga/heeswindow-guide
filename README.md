@@ -21,6 +21,21 @@ python3 build.py
 - `content.py` — 언어별 문구, 맛집·명소 목록, 네이버 지도 링크, Wi-Fi 이름
 - `build.py` — HTML/CSS 생성기 (디자인을 바꿀 때만 수정)
 
+## 배포 방법
+
+GitHub Pages는 **`gh-pages` 브랜치**에서 배포됩니다(주소: https://heeyeonga.github.io/heeswindow-guide/).
+수정 후에는 `main`과 `gh-pages` 두 브랜치에 모두 올려 주세요.
+
+```bash
+python3 build/build.py          # 문구를 고쳤다면 먼저 실행
+cd build && python3 build.py && cd ..
+git add -A && git commit -m "문구 수정"
+git push origin main
+git branch -f gh-pages main && git push origin gh-pages
+```
+
+푸시하고 1~2분 뒤 사이트에 반영됩니다.
+
 ## 폴더 구조
 
 ```
