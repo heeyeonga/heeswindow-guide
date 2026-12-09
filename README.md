@@ -27,8 +27,7 @@ GitHub Pages는 **`gh-pages` 브랜치**에서 배포됩니다(주소: https://h
 수정 후에는 `main`과 `gh-pages` 두 브랜치에 모두 올려 주세요.
 
 ```bash
-python3 build/build.py          # 문구를 고쳤다면 먼저 실행
-cd build && python3 build.py && cd ..
+(cd build && python3 build.py)     # 문구를 고쳤다면 페이지 다시 생성
 git add -A && git commit -m "문구 수정"
 git push origin main
 git branch -f gh-pages main && git push origin gh-pages
